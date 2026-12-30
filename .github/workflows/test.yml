@@ -11,3 +11,5 @@ permissions:
 jobs:
     build:
         uses: febiosoftware/febio-workflows/.github/workflows/plugin-windows-build.yml@develop
+        with:
+            publish: true
