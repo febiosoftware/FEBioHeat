@@ -7,16 +7,21 @@ on:
 
 jobs:
     build:
-        name: Build FEBioHeat
+        name: Build plugin
         runs-on: [self-hosted, Windows]
+        env:
+          PLUGIN_NAME: ${{ github.event.repository.name }} # we're assuming that the repo name is also the plugin file name
         steps:
+            # Checkout the plugin repository so we can build it
             - name: Checkout repository
-              uses: actions/checkout@v6 # This checks out the repository so the workflow can access the code
+              uses: actions/checkout@v6
+            # The plugin needs the FEBio SDK to build
             - name: Get FEBio SDK
               uses: febiosoftware/febio-workflows/.github/actions/get-sdk@develop # This action gets the FEBio SDK for the specified OS and architecture. The sdk is installed in the febio4-sdk subfolder.
               with:
                 os: Windows
                 arch: X64
+            # This step configures and builds the plugin using CMake
             - name: Configure and build
               shell: pwsh
               run: |
@@ -25,3 +30,10 @@ jobs:
 
                 cmake --build build --config Release --parallel
                 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            # This step uploads the built plugin as an artifact of the workflow run
+            - name: Upload plugin
+              uses: actions/upload-artifact@v7
+              with:
+                name: ${{ env.PLUGIN_NAME }}-Windows-X64
+                path: build/Release/${{ env.PLUGIN_NAME }}.dll
+                if-no-files-found: error
