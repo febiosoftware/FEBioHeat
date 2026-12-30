@@ -11,3 +11,8 @@ jobs:
         steps:
             - name: Checkout repository
               uses: actions/checkout@v6
+            - name: Get FEBio SDK
+              uses: febiosoftware/febio-workflows/.github/actions/get-sdk@develop
+              with:
+                os: Windows
+                arch: X64
