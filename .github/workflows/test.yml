@@ -1,0 +1,13 @@
+name: Test - Windows
+
+on:
+    push:
+        branches:
+            - experimental/shared-plugin-build
+
+jobs:
+    clone:
+        runs-on: [self-hosted, Windows]
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v6
