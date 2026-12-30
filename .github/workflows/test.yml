@@ -3,7 +3,7 @@ name: Test - Windows
 on:
     push:
         branches:
-            - experimental/shared-plugin-build
+            - experimental/shared-plugin-workflow
 
 jobs:
     clone:
