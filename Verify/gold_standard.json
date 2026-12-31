@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "created_at": "2026-12-31T23:20:33.188165+00:00",
+  "febio_executable": "C:\\actions-runner\\_work\\FEBioHeat\\FEBioHeat\\febio-runtime\\febio4.exe",
+  "febio_configuration": null,
+  "febio_arguments": [],
+  "statistics": [
+    {
+      "name": "runtime (sec)",
+      "rule": "process_runtime",
+      "fail_on_difference": false
+    },
+    {
+      "name": "time steps",
+      "rule": "file_pattern",
+      "source": "{log}",
+      "pattern": "Number of time steps completed.*:\\s*(?P<value>\\d+)",
+      "type": "integer",
+      "occurrence": "last",
+      "fail_on_difference": true
+    },
+    {
+      "name": "plot size",
+      "rule": "file_size",
+      "source": "{input.stem}.xplt",
+      "fail_on_difference": true
+    },
+    {
+      "name": "solution",
+      "rule": "file_pattern",
+      "source": "{log}",
+      "pattern": "(?m)^Data = solution_norm\\n0 (?VALUE)$",
+      "type": "float",
+      "occurrence": "last",
+      "fail_on_difference": true
+    }
+  ],
+  "cases": [
+    {
+      "input": "ht01.feb",
+      "category": "test-suite",
+      "results": [0.38, 10, 79984, 9045.76338587],
+      "febio_exit_code": 0
+    },
+    {
+      "input": "ht02.feb",
+      "category": "test-suite",
+      "results": [0.21, 10, 91591, 12.7121988657],
+      "febio_exit_code": 0
+    },
+    {
+      "input": "ht03.feb",
+      "category": "test-suite",
+      "results": [0.46, 10, 539291, 18.4918661754],
+      "febio_exit_code": 0
+    }
+  ]
+}
