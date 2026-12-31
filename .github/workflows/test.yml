@@ -1,5 +1,5 @@
 name: Test
-run-name: Test-MacOS
+run-name: Test-Linux
 
 on:
     push:
@@ -10,7 +10,17 @@ permissions:
     contents: read
 
 jobs:
-    build:
-        uses: febiosoftware/febio-workflows/.github/workflows/plugin-macos-build.yml@develop
-        with:
-            publish: true
+  windows:
+    uses: febiosoftware/febio-workflows/.github/workflows/plugin-windows-build.yml@develop
+    with:
+      publish: false
+
+  linux:
+    uses: febiosoftware/febio-workflows/.github/workflows/plugin-linux-build.yml@develop
+    with:
+      publish: false
+
+  macos:
+    uses: febiosoftware/febio-workflows/.github/workflows/plugin-macos-build.yml@develop
+    with:
+      publish: false
