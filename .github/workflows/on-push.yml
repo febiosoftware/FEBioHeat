@@ -1,0 +1,31 @@
+name: CI - Push
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the plugin
+        type: boolean
+        default: false
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    uses: febiosoftware/febio-workflows/.github/workflows/plugin-windows-build.yml@develop
+    with:
+      publish: ${{ github.event_name == 'push' || inputs.publish }}
+
+  linux:
+    uses: febiosoftware/febio-workflows/.github/workflows/plugin-linux-build.yml@develop
+    with:
+      publish: ${{ github.event_name == 'push' || inputs.publish }}
+
+  macos:
+    uses: febiosoftware/febio-workflows/.github/workflows/plugin-macos-build.yml@develop
+    with:
+      publish: ${{ github.event_name == 'push' || inputs.publish }}
