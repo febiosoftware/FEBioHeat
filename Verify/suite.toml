@@ -1,0 +1,43 @@
+[febio]
+# Set this to the path of your FEBio executable.
+task = "test"
+
+# environment variables for the FEBio process
+[environment]
+OMP_NUM_THREADS = 1
+
+# Statistics can come from log patterns, file metadata, or process timing.
+[[statistics]]
+name = "runtime (sec)"
+rule = "process_runtime"
+fail_on_difference = false
+
+[[statistics]]
+name = "time steps"
+rule = "file_pattern"
+source = "{log}"
+pattern = 'Number of time steps completed.*:\s*(?P<value>\d+)'
+type = "integer"
+occurrence = "last"
+
+[[statistics]]
+name = "plot size"
+rule = "file_size"
+source = "{input.stem}.xplt"
+fail_on_difference = true
+
+[[statistics]]
+name = "solution"
+rule = "file_pattern"
+source = "{log}"
+pattern = '(?m)^Data = solution_norm\n0 (?VALUE)$'
+type = "float"
+occurrence = "last"
+
+[[cases]]
+category = "test-suite"
+files = [
+    { input = "ht01.feb" },
+    { input = "ht02.feb" },
+    { input = "ht03.feb" },
+]
