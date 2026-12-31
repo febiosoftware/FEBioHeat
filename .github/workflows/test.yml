@@ -10,6 +10,6 @@ permissions:
 
 jobs:
     build:
-        uses: febiosoftware/febio-workflows/.github/workflows/plugin-windows-build.yml@develop
+        uses: febiosoftware/febio-workflows/.github/workflows/plugin-windows-build.yml@refactor/make-plugin-release
         with:
             publish: true
