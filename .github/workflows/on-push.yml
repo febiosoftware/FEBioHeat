@@ -7,6 +7,15 @@ on:
         description: Publish the plugin
         type: boolean
         default: false
+      os:
+        description: Platform to build
+        type: choice
+        options:
+          - all
+          - linux
+          - windows
+          - macos
+        default: all
   push:
     branches:
       - master
@@ -16,16 +25,19 @@ permissions:
 
 jobs:
   windows:
+    if: ${{ github.event_name == 'push' || inputs.os == 'all' || inputs.os == 'windows' }}
     uses: febiosoftware/febio-workflows/.github/workflows/plugin-windows-build.yml@develop
     with:
       publish: ${{ github.event_name == 'push' || inputs.publish }}
 
   linux:
+    if: ${{ github.event_name == 'push' || inputs.os == 'all' || inputs.os == 'linux' }}
     uses: febiosoftware/febio-workflows/.github/workflows/plugin-linux-build.yml@develop
     with:
       publish: ${{ github.event_name == 'push' || inputs.publish }}
 
   macos:
+    if: ${{ github.event_name == 'push' || inputs.os == 'all' || inputs.os == 'macos' }}
     uses: febiosoftware/febio-workflows/.github/workflows/plugin-macos-build.yml@develop
     with:
       publish: ${{ github.event_name == 'push' || inputs.publish }}
